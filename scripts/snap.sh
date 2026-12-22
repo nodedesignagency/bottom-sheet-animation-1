@@ -24,11 +24,11 @@ xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --ba
 xcrun simctl install "$UDID" .build/xcode/Build/Products/Release-iphonesimulator/Otto.app
 echo "$(date +%T) shoot"
 # The first launch after a boot is slow; let it go by.
-xcrun simctl launch "$UDID" $ID -OttoState trip >/dev/null; sleep 6
+xcrun simctl launch "$UDID" $ID -OttoState trip >/dev/null; sleep 15
 if [ "$PART" != demos ]; then
   for s in always trip sheet once turning paidAlways paidOnce tripPaid; do
     xcrun simctl launch --terminate-running-process "$UDID" $ID -OttoState $s >/dev/null
-    sleep 2.5
+    sleep 5
     xcrun simctl io "$UDID" screenshot "$OUT/$s.png"
     if [ "$(stat -f %z "$OUT/$s.png")" -lt 120000 ]; then why "$s"; fi
   done

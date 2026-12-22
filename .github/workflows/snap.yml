@@ -17,8 +17,8 @@ jobs:
       matrix:
         part: [stills, demos]
     name: ${{ matrix.part }}
-    # macos-26 had no free machines (22 Dec); this one carries Xcode 26 too.
-    runs-on: macos-15
+    # GitHub had no free Apple silicon Macs (22 Dec); the Intel ones are their own pool, with Xcode 26 too.
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
