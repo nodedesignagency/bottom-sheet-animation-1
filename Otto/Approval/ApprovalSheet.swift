@@ -86,7 +86,7 @@ struct ApprovalSheet: View {
     private var back: some View {
         let shape = RoundedRectangle(cornerRadius: 46, style: .continuous)
         return shape
-            .fill(LinearGradient(colors: [Paint.grey(0.115), Paint.grey(0.065), Paint.grey(0.05)], startPoint: .top, endPoint: .bottom))
+            .fill(LinearGradient(colors: [Paint.grey(0.09), Paint.grey(0.05), Paint.grey(0.035)], startPoint: .top, endPoint: .bottom))
             .overlay { Grain(strength: 0.1).clipShape(shape) }
             .overlay { shape.strokeBorder(Paint.bevel(0.24, 0.05), lineWidth: 1) }
             .shadow(color: .black.opacity(0.5), radius: 30, y: -6)

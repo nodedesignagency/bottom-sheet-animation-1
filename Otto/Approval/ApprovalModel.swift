@@ -110,7 +110,7 @@ final class ApprovalModel {
             roll(to: ReelStrip.paid, after: 0.05)
             try? await Task.sleep(for: .milliseconds(260))
             guard !Task.isCancelled else { return }
-            withAnimation(.easeOut(duration: 1.1)) { surge = 0.3 }
+            withAnimation(.easeOut(duration: 1.1)) { surge = 0.45 }
         }
     }
 
@@ -147,7 +147,7 @@ final class ApprovalModel {
             granted = state == .paidAlways ? .always : .once
             insertion = KeyTravel.rest(for: granted)
             turn = 1
-            surge = 0.3
+            surge = 0.45
             reels = ReelStrip.paid
         }
     }

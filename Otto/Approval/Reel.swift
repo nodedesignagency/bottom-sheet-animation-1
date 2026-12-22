@@ -55,6 +55,15 @@ struct Reel: View, Animatable {
                 layer.translateBy(x: size.width / 2, y: size.height / 2 + radius * sin(angle))
                 layer.scaleBy(x: 1, y: facing)
                 layer.opacity = pow(facing, 1.6)
+                if warmth > 0.45 && index == nearest {
+                    // Lit through once it's paid: the glyph's own light behind it.
+                    var bloom = layer
+                    bloom.addFilter(.blur(radius: 9))
+                    bloom.opacity = (warmth - 0.45) * 1.6
+                    var light = glyph
+                    light.shading = .color(Paint.amber)
+                    bloom.draw(light, at: .zero, anchor: .center)
+                }
                 layer.draw(glyph, at: .zero, anchor: .center)
             }
         }

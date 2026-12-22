@@ -73,7 +73,7 @@ struct LockBlock: View {
     }
 
     private var warmth: Double {
-        max(0, model.glow - 0.18) * 0.75 + model.surge * 0.3
+        min(1, max(0, model.glow - 0.18) * 0.7 + model.surge * 0.6)
     }
 
     // MARK: Plate
@@ -140,7 +140,13 @@ struct LockBlock: View {
             .overlay(alignment: .bottom) { touch }
             .offset(y: -12 - model.insertion)
             .frame(width: Self.width, height: Self.height - Self.slotY + 80, alignment: .top)
-            .clipped()
+            .mask {
+                // Out of the slot's shadow over the first few points, rather than cut off flat.
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: 9)
+                    Color.black
+                }
+            }
             .contentShape(Rectangle())
             .gesture(push)
             .offset(y: Self.slotY)
@@ -175,7 +181,7 @@ struct LockBlock: View {
             .frame(width: 46, height: 46)
             .scaleEffect(model.showsTouch ? 1 : 1.35)
             .opacity(model.showsTouch ? 1 : 0)
-            .padding(.bottom, 12)
+            .padding(.bottom, 48)
             .allowsHitTesting(false)
     }
 }

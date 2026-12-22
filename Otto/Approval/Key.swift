@@ -89,6 +89,13 @@ struct KeyView: View, Animatable {
                         .strokeBorder(LinearGradient(colors: [.black.opacity(0.5), Paint.amberPale.opacity(0.9)], startPoint: .top, endPoint: .bottom), lineWidth: 2)
                         .frame(width: 39, height: 39)
                         .position(x: 54, y: 227)
+                    // Reads the same in a mirror, so the key can turn over and still say it.
+                    Text(verbatim: "OTTO")
+                        .font(.system(size: 15, weight: .heavy))
+                        .tracking(2.5)
+                        .foregroundStyle(Color(red: 0.42, green: 0.22, blue: 0.02).opacity(0.75))
+                        .shadow(color: Paint.amberPale.opacity(0.9), radius: 0, y: 1)
+                        .position(x: 55, y: 188)
                 }
             }
             .overlay {
