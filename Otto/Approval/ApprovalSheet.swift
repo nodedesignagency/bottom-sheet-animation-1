@@ -72,7 +72,7 @@ struct ApprovalSheet: View {
 
     private var way: some View {
         Button { model.dismiss() } label: {
-            Text(verbatim: model.granted == nil ? Copy.notNow : Copy.done)
+            Swap(text: model.granted == nil ? Copy.notNow : Copy.done, alignment: .center)
                 .font(.system(.body, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.92))
                 .frame(maxWidth: .infinity, minHeight: 52)

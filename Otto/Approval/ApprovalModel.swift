@@ -101,7 +101,7 @@ final class ApprovalModel {
             guard !Task.isCancelled else { return }
             if !reduceMotion {
                 withAnimation(Motion.turn) { turn = 1 }
-                try? await Task.sleep(for: .milliseconds(210))
+                try? await Task.sleep(for: .milliseconds(330))
                 guard !Task.isCancelled else { return }
             }
             clunks += 1
@@ -182,6 +182,6 @@ enum Motion {
     static let sheetIn = Animation.spring(duration: 0.5, bounce: 0.14)
     /// Leaves quicker than it came.
     static let sheetOut = Animation.spring(duration: 0.36, bounce: 0)
-    static let turn = Animation.spring(duration: 0.46, bounce: 0.16)
+    static let turn = Animation.spring(duration: 0.66, bounce: 0.2)
     static let settle = Animation.spring(duration: 0.5, bounce: 0)
 }
