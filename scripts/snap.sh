@@ -7,7 +7,7 @@ set -m
 cd "$(dirname "$0")/.."
 OUT="${1:-shots}"; PART="${2:-all}"; mkdir -p "$OUT"
 ID=app.otto.keysheet
-UDID=$(xcrun simctl list devices available | grep -E '^ +iPhone 17 Pro \(' | grep -Eo '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | tail -1)
+UDID=$(xcrun simctl list devices available | grep -E '^ +iPhone 1[67] Pro \(' | grep -Eo '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | tail -1)
 # A black screen: is the app gone, or stuck, and where.
 why() {
   echo "$1 is black"
