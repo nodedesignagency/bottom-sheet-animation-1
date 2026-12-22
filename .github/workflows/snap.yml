@@ -1,0 +1,25 @@
+# Builds the app on a Mac, photographs every state and records the demos.
+name: Snap
+on:
+  push:
+    branches: [main]
+    paths: ["Otto/**", "Otto.xcodeproj/**", "scripts/snap.sh", ".github/workflows/snap.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: snap
+  cancel-in-progress: true
+jobs:
+  snap:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - run: ./scripts/snap.sh shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
